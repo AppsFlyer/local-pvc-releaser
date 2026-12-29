@@ -5,7 +5,7 @@
 
 ----
 
-Local-pvc-releaser is a Kubernetes controller that improves the efficiency of managing Persistent Volume Claims (PVC) when unexpected node termination occurs by the cloud provider. In cases like this, the Local-pvc-releaser will delete the relevant PVCs as long as they are bounded to a Persistent Volume (PV) that represent a local storage on the faulty node.
+Local-pvc-releaser is a Kubernetes controller that improves the efficiency of managing Persistent Volume Claims (PVC) when unexpected node termination occurs by the cloud provider. In cases like this, the Local-pvc-releaser will delete the relevant PVCs as long as they are bound to a Persistent Volume (PV) that represents a local storage on the faulty node.
 
 Table of contents
 =================
@@ -13,7 +13,7 @@ Table of contents
 * [Description](#Description)
 * [How it works](#How-it-works)
 * [Getting Started](#Getting-Started)
-* [Deploying using Helm](Deploying-using-Helm)
+* [Deploying using Helm](#Deploying-using-Helm)
 * [Observability](#Observability)
 * [Contributing](#Contributing)
     * [Local Deployment](#Local-Deployment)
@@ -21,9 +21,9 @@ Table of contents
 <!--te-->
 
 ## Description
-The Local-pvc-releaser controller automate the recovery process for pods incase their associated PVCs is bounded to a PV that represents a local storage drive on a faulty node. <br>
+The Local-pvc-releaser controller automates the recovery process for pods in case their associated PVCs are bound to a PV that represents a local storage drive on a faulty node. <br>
 Where previously, manual action had to be taken in order to recover the related pods as their state moved to be "Pending", expecting that the faulty node will recover - Something that will not happen as the faulty node got terminated. <br>
-The Local-pvc-releaser take an active action by deleting those PVCs and let the pods create a new one instead. The creation of a new PVC will represent a demand for a new node creation (as long as there are no available resources in the cluster) for the common autoscalers. When the relevant resources will be allocated, the Kubernetes scheduler will schedule the pod and complete the recovery process..
+The Local-pvc-releaser takes an active action by deleting those PVCs and lets the pods create a new one instead. The creation of a new PVC will represent a demand for a new node creation (as long as there are no available resources in the cluster) for the common autoscalers. When the relevant resources will be allocated, the Kubernetes scheduler will schedule the pod and complete the recovery process.
 
 
 ## Compatibility
@@ -36,9 +36,9 @@ Consequently, PVs created by static storage provisioners, such as the local-stat
 
 ## How it works
 The Local-pvc-releaser controller listens to the Kubernetes Node Controller running as part of the cluster control-plane. <br>
-The Kuberentes Node Controller is generating "RemovingNode" event upon any node object removal. This is usually happens when you scale down your cluster or if unexpected termination happen to
+The Kubernetes Node Controller is generating "RemovingNode" event upon any node object removal. This usually happens when you scale down your cluster or if unexpected termination happens to
 one of the master/worker nodes. <br>
-The Local-pvc-releaser watch those events and reconcile the state of the PVC that are bounded to a PV objects generated from a local storage on the faulty node. <br>
+The Local-pvc-releaser watches those events and reconciles the state of the PVCs that are bound to PV objects generated from a local storage on the faulty node. <br>
 By reconciling (deleting) the needed PVCs, The pod can create a new PVC object and by that, recover as long as there will be available/new resources for him to be scheduled with.<br>
 
 <br>

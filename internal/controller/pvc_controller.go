@@ -76,11 +76,11 @@ func (r *PVCReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.R
 		return ctrl.Result{}, err
 	}
 
-	// Filtering the related PVC objects bounded to the terminated node
+	// Filtering the related PVC objects bound to the terminated node
 	nodePvcList := r.FilterPVCListByNodeName(pvcList, terminatedNodeName)
 
 	if len(nodePvcList) == 0 {
-		r.Logger.Info(fmt.Sprintf("could not find any bounded pvc objects for node - %s. will not take any action", terminatedNodeName))
+		r.Logger.Info(fmt.Sprintf("could not find any bound pvc objects for node - %s. will not take any action", terminatedNodeName))
 		return ctrl.Result{}, nil
 	}
 
@@ -93,7 +93,7 @@ func (r *PVCReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.R
 		}
 
 		if isLocal {
-			r.Logger.Info(fmt.Sprintf("pvc - %s is bounded to a pv with local storage on the terminated node and will be marked for deletion", nodePvc.Name))
+			r.Logger.Info(fmt.Sprintf("pvc - %s is bound to a pv with local storage on the terminated node and will be marked for deletion", nodePvc.Name))
 			pvcListPendingDeletion = append(pvcListPendingDeletion, nodePvc)
 		}
 	}
@@ -134,7 +134,7 @@ func (r *PVCReconciler) FilterPVCListByNodeName(pvcList *v1.PersistentVolumeClai
 		pvc := &pvcList.Items[i]
 
 		if pvcNode, exists := pvc.Annotations[PVCnodeAnnotationKey]; exists && pvcNode == nodeName {
-			r.Logger.Info(fmt.Sprintf("pvc - %s is bounded to node - %s. will be marked for pv 'local' plugin scan.", pvc.Name, nodeName))
+			r.Logger.Info(fmt.Sprintf("pvc - %s is bound to node - %s. will be marked for pv 'local' plugin scan.", pvc.Name, nodeName))
 			relatedPVCs = append(relatedPVCs, pvc)
 		}
 	}
