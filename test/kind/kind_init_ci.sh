@@ -6,7 +6,7 @@ $GOPATH/bin/kind create cluster --name $KIND_TEST_CLUSTER_NAME --image artifacto
 # the api server listens on the docker dind ip, so we need to direct it there
 # the reason the name is kubernetes and not docker is because docker is not valid for ssl certificates, more details below
 sed -i 's/0.0.0.0/kubernetes/' ~/.kube/config
-# add kubernetes to the hosts file with the docker ip which is the kubernetes api server addrress
+# add kubernetes to the hosts file with the docker ip which is the kubernetes api server address
 echo "$(grep docker /etc/hosts | awk '{print $1}') kubernetes" >> /etc/hosts
 
 #this is the error message received when trying to use docker
